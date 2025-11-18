@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Management Dashboard</title>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <div class="body">
+    <body class="page-body">
+      <div class="main-container">
+        <!-- HEADER -->
+        <header class="header-section">
+          <h1 class="header-title">Order Management Dashboard</h1>
+          <p class="header-subtitle">
+            Track, filter, and review all customer orders and delivery status.
+          </p>
+        </header>
+
+        <!-- MAIN MANAGEMENT GRID -->
+        <div class="management-grid">
+          <!-- 1. FILTER SIDEBAR & CUSTOMER INFO -->
+          <section class="filter-sidebar">
+            <h3 class="sidebar-title">Order Filters</h3>
+
+            <div class="filter-group">
+              <label for="status-filter" class="filter-label"
+                >Delivery Status</label
+              >
+              <select id="status-filter" class="filter-select">
+                <option value="all">All Statuses</option>
+                <option value="shipped">Shipped</option>
+                <option value="pending">Pending</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="customer-search" class="filter-label"
+                >Search by Customer Name</label
+              >
+              <input
+                type="text"
+                id="customer-search"
+                class="filter-input"
+                placeholder="e.g., john kikanme"
+              />
+            </div>
+
+            <div class="filter-group">
+              <label for="tracking-id" class="filter-label"
+                >Order/Tracking ID</label
+              >
+              <input
+                type="text"
+                id="tracking-id"
+                class="filter-input"
+                placeholder="e.g., ORD-2025-001A"
+              />
+            </div>
+
+            <button class="action-button btn-primary btn-full-width">
+              Apply Filters
+            </button>
+
+            <hr class="hr-divider" />
+
+            <h3 class="sidebar-title">Customer Profile (kikanme John)</h3>
+            <div class="detail-line">
+              <span class="detail-label">Customer ID:</span>
+              <span class="detail-value">CUST-1002</span>
+            </div>
+            <div class="detail-line">
+              <span class="detail-label">Email:</span>
+              <span class="detail-value text-small-detail"
+                >chijiokejohn@gmail.com</span
+              >
+            </div>
+            <div class="detail-line">
+              <span class="detail-label">Total Orders:</span>
+              <span class="detail-value">12</span>
+            </div>
+            <div class="detail-line">
+              <span class="detail-label">Lifetime Spend:</span>
+              <span class="detail-value">$5,420.50</span>
+            </div>
+            <div class="detail-line">
+              <span class="detail-label">Tier:</span>
+              <span class="detail-value text-warning">Gold</span>
+            </div>
+          </section>
+
+          <!-- 2. ORDER LIST -->
+          <section class="order-list-area">
+            <h2 class="section-title">Order Records (3/25 Visible)</h2>
+
+            <!-- Desktop Header/Legend -->
+            <div class="order-header">
+              <div class="header-col-main">Order / Customer</div>
+              <div class="header-col">Date</div>
+              <div class="header-col">Total</div>
+              <div class="header-col">Status</div>
+            </div>
+
+            <!-- Order List Container -->
+            <ul class="order-list">
+              <!-- Order Card #1: Shipped -->
+              <li class="order-card shipped-order">
+                <div class="order-row">
+                  <!-- Order / Customer -->
+                  <div class="order-col-main">
+                    <span class="order-label-mobile">Order / Customer</span>
+                    <span class="order-id">#ORD-2025-001A</span>
+                    <span class="customer-name">John kikanme</span>
+                  </div>
+                  <!-- Date -->
+                  <div class="order-col date-col">
+                    <span class="order-label-mobile">Date</span>
+                    <span class="order-date">Oct 29, 2025</span>
+                  </div>
+                  <!-- Total -->
+                  <div class="order-col amount-col">
+                    <span class="order-label-mobile">Total</span>
+                    <span class="order-amount">$450.00</span>
+                  </div>
+                  <!-- Status -->
+                  <div class="order-col status-col">
+                    <span class="order-label-mobile">Status</span>
+                    <span class="status-badge status-shipped">Shipped</span>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Order Card #2: Cancelled -->
+
+              <li class="order-card cancelled-order">
+                <div class="order-row">
+                  <!-- Order / Customer -->
+
+                  <div class="order-col-main">
+                    <span class="order-label-mobile">Order / Customer</span>
+                    <span class="order-id">#ORD-2025-002B</span>
+                    <span class="customer-name">John chijioke</span>
+                  </div>
+                  <!-- Date -->
+                  <div class="order-col date-col">
+                    <span class="order-label-mobile">Date</span>
+                    <span class="order-date">Oct 28, 2025</span>
+                  </div>
+                  <!-- Total -->
+                  <div class="order-col amount-col">
+                    <span class="order-label-mobile">Total</span>
+                    <span class="order-amount">$89.50</span>
+                  </div>
+                  <!-- Status -->
+                  <div class="order-col status-col">
+                    <span class="order-label-mobile">Status</span>
+                    <span class="status-badge status-cancelled">Cancelled</span>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Order Card #3: Pending -->
+              <li class="order-card pending-order">
+                <div class="order-row">
+                  <!-- Order / Customer -->
+                  <div class="order-col-main">
+                    <span class="order-label-mobile">Order / Customer</span>
+                    <span class="order-id">#ORD-2025-003C</span>
+                    <span class="customer-name">Global Solutions</span>
+                  </div>
+                  <!-- Date -->
+                  <div class="order-col date-col">
+                    <span class="order-label-mobile">Date</span>
+                    <span class="order-date">Oct 29, 2025</span>
+                  </div>
+                  <!-- Total -->
+                  <div class="order-col amount-col">
+                    <span class="order-label-mobile">Total</span>
+                    <span class="order-amount">$1,250.00</span>
+                  </div>
+                  <!-- Status -->
+                  <div class="order-col status-col">
+                    <span class="order-label-mobile">Status</span>
+                    <span class="status-badge status-pending">Pending</span>
+                  </div>
+                </div>
+              </li>
+
+              <p class="header-subtitle list-footer-hint">
+                Click an order to see full details.
+              </p>
+            </ul>
+          </section>
+
+          <!-- 3. DETAILS PREVIEW (Order Details) -->
+          <section class="details-preview">
+            <h3 class="details-title">Order Details (#ORD-2025-001A)</h3>
+
+            <div class="detail-line">
+              <span class="detail-label">Status:</span>
+              <span class="detail-value"
+                ><span class="status-badge status-shipped">Shipped</span></span
+              >
+            </div>
+
+            <div class="detail-line">
+              <span class="detail-label">Customer Name:</span>
+              <span class="detail-value">john kikanme</span>
+            </div>
+
+            <div class="detail-line">
+              <span class="detail-label">Delivery Address:</span>
+              <span class="detail-value">123 Main St, Anytown, CA 90210</span>
+            </div>
+
+            <div class="detail-line">
+              <span class="detail-label">Tracking ID:</span>
+              <span class="detail-value">USPS-90182745</span>
+            </div>
+
+            <div class="detail-line">
+              <span class="detail-label">Shipping Method:</span>
+              <span class="detail-value">Standard (3-5 days)</span>
+            </div>
+
+            <div class="detail-line">
+              <span class="detail-label">Items Subtotal:</span>
+              <span class="detail-value">$425.00</span>
+            </div>
+
+            <div class="detail-line">
+              <span class="detail-label">Shipping Fee:</span>
+              <span class="detail-value">$25.00</span>
+            </div>
+
+            <div class="detail-line detail-line-total">
+              <span class="detail-label text-large-total">Order Total:</span>
+              <span class="detail-value text-large-total text-blue-primary"
+                >$450.00</span
+              >
+            </div>
+
+            <div class="extra-details-box">
+              <p class="detail-label notes-label">
+                **Internal Notes** (Extra Details):
+              </p>
+              <p class="detail-value notes-content">
+                Customer requested signature upon delivery. High-priority item.
+              </p>
+            </div>
+
+            <div class="action-button-group">
+              <button class="action-button btn-primary">Update Status</button>
+              <button class="action-button btn-secondary">
+                Contact Customer
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </body>
+    <div class="footer"><p>designed by kikanme chijioke john</p></div>
+  </div>
+</html>

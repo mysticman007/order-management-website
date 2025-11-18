@@ -1,0 +1,370 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base Setup and Global Styles */
+.body {
+  font-family: "Inter", sans-serif;
+  background-color: #f0f4f8;
+  padding: 1rem;
+}
+@media (min-width: 1024px) {
+  body {
+    padding: 2rem;
+  }
+}
+
+.main-container {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/*  Utility Classes */
+.btn-full-width {
+  width: 100%;
+}
+.hr-divider {
+  margin: 1.5rem 0;
+  border-top: 1px solid #e2e8f0;
+}
+.text-small-detail {
+  font-size: 0.8rem;
+}
+.text-warning {
+  color: #f59e0b; 
+}
+.list-footer-hint {
+  text-align: center;
+  margin-top: 1rem;
+}
+.detail-line-total {
+  border-bottom: none;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+}
+.text-large-total {
+  font-size: 1.1rem;
+}
+.text-blue-primary {
+  color: #1e3a8a;
+}
+.notes-label {
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+}
+.notes-content {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* Header Styles  */
+.header-section {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.header-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1e3a8a; 
+  letter-spacing: -0.025em;
+}
+
+.header-subtitle {
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+/*  Main Layout Grid   */
+.management-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .management-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
+
+/* Sidebar Styles   */
+.filter-sidebar {
+  grid-area: sidebar;
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  height: fit-content;
+}
+
+.sidebar-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.filter-group {
+  margin-bottom: 1.25rem;
+}
+
+.filter-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 0.5rem;
+}
+
+.filter-select,
+.filter-input {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.375rem;
+  background-color: white;
+}
+.filter-select:focus,
+.filter-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px #3b82f6;
+}
+
+/*  Order List Styles */
+.order-list-area {
+  grid-area: list;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.order-header {
+  display: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  background-color: #e2e8f0;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+@media (min-width: 1024px) {
+  .order-header {
+    display: flex;
+    flex-direction: row;
+    gap: 2.5rem;
+  }
+}
+
+.order-card {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid transparent;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+.order-card:hover {
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Delivery Status Borders */
+.cancelled-order {
+  border-left-color: #6b7280;
+}
+.shipped-order {
+  border-left-color: #10b981;
+}
+.pending-order {
+  border-left-color: #f59e0b;
+}
+
+.order-row {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.5rem;
+  align-items: flex-start;
+}
+@media (min-width: 1024px) {
+  .order-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    flex-direction: row;
+    row-gap: 0;
+    align-items: center;
+  }
+}
+
+.order-col-main,
+.order-col {
+  padding: 0.25rem 0;
+}
+
+.order-label-mobile {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #94a3b8;
+  display: block;
+}
+@media (min-width: 1024px) {
+  .order-label-mobile {
+    display: none;
+  }
+}
+
+.order-id {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.customer-name {
+  font-size: 0.875rem;
+  color: #4b5563;
+  display: block;
+}
+
+.order-date,
+.order-amount {
+  font-size: 0.875rem;
+  color: #334155;
+}
+.order-amount {
+  font-weight: 600;
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+/* Delivery Status Tag Styles */
+.status-shipped {
+  background-color: #d1fae5;
+  color: #047857;
+}
+
+.status-pending {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.status-cancelled {
+  background-color: #e5e7eb;
+  color: #4b5563;
+}
+
+/* Details Preview Styles  */
+.details-preview {
+  grid-area: details;
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.details-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.detail-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed #f1f5f9;
+}
+
+.detail-label {
+  font-weight: 500;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.detail-value {
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 0.9rem;
+}
+
+.action-button-group {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.action-button {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary {
+  background-color: #3b82f6;
+  color: white;
+}
+.btn-primary:hover {
+  background-color: #2563eb;
+}
+
+.btn-secondary {
+  background-color: #e2e8f0;
+  color: #1f2937;
+}
+.btn-secondary:hover {
+  background-color: #cbd5e1;
+}
+
+.extra-details-box {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+}
+
+.footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
